@@ -9,7 +9,7 @@ from app.db.base import Base
 
 if TYPE_CHECKING:
     from app.models.ruta import RutaAprendizaje
-
+    from app.models.progreso_habilidad import ProgresoHabilidad
 
 class Habilidad(Base):
     __tablename__ = "habilidades"
@@ -42,4 +42,7 @@ class Habilidad(Base):
 
     ruta: Mapped["RutaAprendizaje"] = relationship(
         back_populates="habilidades",
+    )
+    progresos: Mapped[list["ProgresoHabilidad"]] = relationship(
+        back_populates="habilidad",
     )
