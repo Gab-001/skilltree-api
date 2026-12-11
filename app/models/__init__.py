@@ -5,6 +5,7 @@ from app.models.progreso_habilidad import ProgresoHabilidad
 from app.models.evaluacion import Evaluacion
 from app.models.pregunta import Pregunta
 from app.models.opcion import Opcion
+from app.models.intento import Intento
 __all__ = [
     "RutaAprendizaje",
     "Habilidad",
@@ -12,5 +13,6 @@ __all__ = [
     "ProgresoHabilidad",
     "Evaluacion",
     "Pregunta",
-    "Opcion"
+    "Opcion",
+    "Intento",
 ]

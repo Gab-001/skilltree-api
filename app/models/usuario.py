@@ -51,6 +51,7 @@ from sqlalchemy import Boolean, CheckConstraint, String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.base import Base
+from app.models.intento import Intento
 if TYPE_CHECKING:
     from app.models.progreso_habilidad import ProgresoHabilidad
 
@@ -90,4 +91,8 @@ class Usuario(Base):
     )
     progresos: Mapped[list["ProgresoHabilidad"]] = relationship(
         back_populates="usuario",
+    )
+
+    intentos: Mapped[list["Intento"]] = relationship(
+        back_populates="usuario"
     )
