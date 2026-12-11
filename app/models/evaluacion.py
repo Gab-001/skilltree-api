@@ -54,6 +54,7 @@ from sqlalchemy import CheckConstraint, ForeignKey, String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.base import Base
+from app.models.pregunta import Pregunta
 
 if TYPE_CHECKING:
     from app.models.habilidad import Habilidad
@@ -87,5 +88,9 @@ class Evaluacion(Base):
     )
 
     habilidad: Mapped["Habilidad"] = relationship(
+        back_populates="evaluacion",
+    )
+
+    preguntas: Mapped[list["Pregunta"]] = relationship(
         back_populates="evaluacion",
     )
