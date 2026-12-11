@@ -29,6 +29,7 @@ from sqlalchemy import CheckConstraint, ForeignKey, Integer, String, UniqueConst
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.base import Base
+from app.models.opcion import Opcion
 
 if TYPE_CHECKING:
     from app.models.evaluacion import Evaluacion
@@ -58,4 +59,7 @@ class Pregunta(Base):
 
     evaluacion: Mapped["Evaluacion"] = relationship(
         back_populates="preguntas"
+    )
+    opciones: Mapped[list["Opcion"]] = relationship(
+        back_populates="pregunta",
     )

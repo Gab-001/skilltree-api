@@ -4,11 +4,13 @@ from app.models.usuario import Usuario
 from app.models.progreso_habilidad import ProgresoHabilidad
 from app.models.evaluacion import Evaluacion
 from app.models.pregunta import Pregunta
+from app.models.opcion import Opcion
 __all__ = [
     "RutaAprendizaje",
     "Habilidad",
     "Usuario",
     "ProgresoHabilidad",
     "Evaluacion",
-    "Pregunta"
+    "Pregunta",
+    "Opcion"
 ]
