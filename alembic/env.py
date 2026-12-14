@@ -13,7 +13,7 @@ import app.models
 config = context.config
 
 # La URL se obtiene de la configuracion centralizada.
-config.set_main_option("sqlalchemy.url", get_database_url())
+config.set_main_option("sqlalchemy.url", get_database_url().replace("%", "%%"))
 
 # Interpret the config file for Python logging.
 # This line sets up loggers basically.
