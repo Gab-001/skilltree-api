@@ -33,7 +33,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from sqlalchemy import Boolean, String, Text
+from sqlalchemy import Boolean, String, Text, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.base import Base
@@ -45,6 +45,13 @@ if TYPE_CHECKING:
 
 class RutaAprendizaje(Base):
     __tablename__ = "rutas_aprendizaje"
+
+    __table_args__ = (
+        UniqueConstraint(
+            "nombre",
+            name="uq_rutas_aprendizaje_nombre",
+        ),
+    )
 
     id: Mapped[int] = mapped_column(primary_key=True)
 

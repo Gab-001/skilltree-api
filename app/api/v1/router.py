@@ -1,10 +1,9 @@
-"""Router principal de la version 1 de la API."""
+﻿from fastapi import APIRouter
 
-from fastapi import APIRouter
-
-from app.api.v1.endpoints import health
-
+from app.api.v1.endpoints import health, rutas, habilidades
 
 api_router = APIRouter()
 
 api_router.include_router(health.router)
+api_router.include_router(rutas.router)
+api_router.include_router(habilidades.router)
