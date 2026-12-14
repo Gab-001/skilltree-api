@@ -1,4 +1,6 @@
-﻿from fastapi import APIRouter, Depends, Path, Query, Response
+from app.api.dependencies import get_current_user, require_admin
+
+from fastapi import APIRouter, Depends, Path, Query, Response
 from sqlalchemy.orm import Session
 
 from app.db.session import get_db
@@ -16,8 +18,7 @@ router = APIRouter(
 )
 
 
-@router.post(
-    "",
+@router.post("", dependencies=[Depends(require_admin)],
     response_model=HabilidadRead,
     status_code=201,
 )
@@ -28,8 +29,7 @@ def crear_habilidad(
     return habilidad_service.crear_habilidad(db, datos)
 
 
-@router.get(
-    "",
+@router.get("", dependencies=[Depends(get_current_user)],
     response_model=list[HabilidadRead],
 )
 def listar_habilidades(
@@ -48,8 +48,7 @@ def listar_habilidades(
     )
 
 
-@router.get(
-    "/{habilidad_id}",
+@router.get("/{habilidad_id}", dependencies=[Depends(get_current_user)],
     response_model=HabilidadRead,
 )
 def obtener_habilidad(
@@ -61,8 +60,7 @@ def obtener_habilidad(
     )
 
 
-@router.put(
-    "/{habilidad_id}",
+@router.put("/{habilidad_id}", dependencies=[Depends(require_admin)],
     response_model=HabilidadRead,
 )
 def actualizar_habilidad(
@@ -75,8 +73,7 @@ def actualizar_habilidad(
     )
 
 
-@router.delete(
-    "/{habilidad_id}",
+@router.delete("/{habilidad_id}", dependencies=[Depends(require_admin)],
     status_code=204,
 )
 def eliminar_habilidad(
