@@ -28,3 +28,6 @@ Thumbs.db
 .coverage.*
 htmlcov/
 .ruff_cache/
+
+# Docker
+!.env.docker.example
