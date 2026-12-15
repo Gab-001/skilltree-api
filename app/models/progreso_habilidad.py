@@ -38,21 +38,20 @@ Las reglas sobre permisos y aprobacion de evaluaciones deberían implementarse e
 la logica de negocio de la aplicación, no en el modelo de datos.
 """
 
-
 from __future__ import annotations
+
 from datetime import datetime
+from typing import TYPE_CHECKING
 
 from sqlalchemy import CheckConstraint, DateTime, ForeignKey, String, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.base import Base
 
-
-from typing import TYPE_CHECKING
-
 if TYPE_CHECKING:
-    from app.models.usuario import Usuario
     from app.models.habilidad import Habilidad
+    from app.models.usuario import Usuario
+
 
 class ProgresoHabilidad(Base):
     __tablename__ = "progresos_habilidad"

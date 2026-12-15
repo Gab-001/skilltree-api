@@ -1,4 +1,4 @@
-﻿from datetime import datetime, timezone
+from datetime import datetime, timezone
 
 from fastapi import HTTPException
 from sqlalchemy import select
@@ -7,8 +7,8 @@ from sqlalchemy.orm import Session
 
 from app.models import (
     Habilidad,
-    RutaAprendizaje,
     ProgresoHabilidad,
+    RutaAprendizaje,
 )
 
 
@@ -33,9 +33,7 @@ def adquirir_habilidad(
             "estado": "adquirida",
             "fecha": fecha,
         },
-        where=(
-            ProgresoHabilidad.estado != "adquirida"
-        ),
+        where=(ProgresoHabilidad.estado != "adquirida"),
     )
 
     db.execute(consulta)
@@ -57,9 +55,7 @@ def adquirir_habilidad_manual(
 ):
 
     habilidad = db.scalar(
-        select(Habilidad)
-        .where(Habilidad.id == habilidad_id)
-        .with_for_update()
+        select(Habilidad).where(Habilidad.id == habilidad_id).with_for_update()
     )
 
     if habilidad is None:
@@ -106,9 +102,7 @@ def listar_mi_progreso(
 
     consulta = (
         select(ProgresoHabilidad)
-        .where(
-            ProgresoHabilidad.usuario_id == usuario_id
-        )
+        .where(ProgresoHabilidad.usuario_id == usuario_id)
         .order_by(ProgresoHabilidad.id)
         .offset(skip)
         .limit(limit)

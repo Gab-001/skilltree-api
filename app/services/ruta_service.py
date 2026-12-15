@@ -1,9 +1,9 @@
-﻿from fastapi import HTTPException, status
+from fastapi import HTTPException
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from app.models import RutaAprendizaje, Habilidad
+from app.models import Habilidad, RutaAprendizaje
 from app.schemas.ruta import RutaCreate, RutaUpdate
 
 
@@ -26,10 +26,7 @@ def listar_rutas(
 ) -> list[RutaAprendizaje]:
 
     consulta = (
-        select(RutaAprendizaje)
-        .order_by(RutaAprendizaje.id)
-        .offset(skip)
-        .limit(limit)
+        select(RutaAprendizaje).order_by(RutaAprendizaje.id).offset(skip).limit(limit)
     )
 
     return list(db.scalars(consulta).all())
@@ -46,7 +43,8 @@ def guardar_ruta(db: Session, ruta: RutaAprendizaje):
                 getattr(exc.orig, "diag", None),
                 "constraint_name",
                 None,
-            ) == "uq_rutas_aprendizaje_nombre"
+            )
+            == "uq_rutas_aprendizaje_nombre"
         ):
             raise HTTPException(
                 status_code=409,
@@ -89,9 +87,7 @@ def eliminar_ruta(db: Session, ruta_id: int) -> None:
     ruta = obtener_ruta(db, ruta_id)
 
     habilidad = db.scalar(
-        select(Habilidad.id)
-        .where(Habilidad.ruta_id == ruta_id)
-        .limit(1)
+        select(Habilidad.id).where(Habilidad.ruta_id == ruta_id).limit(1)
     )
 
     if habilidad is not None:

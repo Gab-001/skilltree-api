@@ -1,4 +1,4 @@
-﻿from fastapi import Depends, HTTPException
+from fastapi import Depends, HTTPException
 from fastapi.security import OAuth2PasswordBearer
 from jwt.exceptions import InvalidTokenError
 from sqlalchemy.orm import Session
@@ -8,10 +8,7 @@ from app.db.session import get_db
 from app.models import Usuario
 from app.services.usuario_service import obtener_usuario
 
-
-oauth2_scheme = OAuth2PasswordBearer(
-    tokenUrl="api/v1/auth/login"
-)
+oauth2_scheme = OAuth2PasswordBearer(tokenUrl="api/v1/auth/login")
 
 
 def get_current_user(

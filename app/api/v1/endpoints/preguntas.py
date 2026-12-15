@@ -6,11 +6,10 @@ from app.db.session import get_db
 from app.models import Pregunta
 from app.schemas.pregunta import (
     PreguntaCreate,
-    PreguntaUpdate,
     PreguntaRead,
+    PreguntaUpdate,
 )
 from app.services import evaluacion_service as service
-
 
 router = APIRouter(
     prefix="/preguntas",
@@ -42,9 +41,7 @@ def listar_preguntas(
     db: Session = Depends(get_db),
 ):
     filtro = (
-        Pregunta.evaluacion_id == evaluacion_id
-        if evaluacion_id is not None
-        else None
+        Pregunta.evaluacion_id == evaluacion_id if evaluacion_id is not None else None
     )
 
     return service.listar(

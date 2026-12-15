@@ -1,12 +1,11 @@
-﻿from fastapi import HTTPException
+from fastapi import HTTPException
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
+from app.core.security import hash_password, verify_password
 from app.models import Usuario
 from app.schemas.usuario import UsuarioCreate
-from app.core.security import hash_password, verify_password
-
 
 DUMMY_HASH = hash_password("dummy-password-not-for-login")
 
@@ -23,9 +22,7 @@ def obtener_por_email(
     email: str,
 ) -> Usuario | None:
 
-    consulta = select(Usuario).where(
-        Usuario.email == email.strip().lower()
-    )
+    consulta = select(Usuario).where(Usuario.email == email.strip().lower())
 
     return db.scalar(consulta)
 
@@ -74,19 +71,11 @@ def autenticar_usuario(
 
     usuario = obtener_por_email(db, email)
 
-    hashed = (
-        usuario.password_hash
-        if usuario is not None
-        else DUMMY_HASH
-    )
+    hashed = usuario.password_hash if usuario is not None else DUMMY_HASH
 
     password_valida = verify_password(password, hashed)
 
-    if (
-        usuario is None
-        or not password_valida
-        or not usuario.activo
-    ):
+    if usuario is None or not password_valida or not usuario.activo:
         raise HTTPException(
             status_code=401,
             detail="Credenciales invalidas",
@@ -102,12 +91,7 @@ def listar_usuarios(
     limit: int = 20,
 ) -> list[Usuario]:
 
-    consulta = (
-        select(Usuario)
-        .order_by(Usuario.id)
-        .offset(skip)
-        .limit(limit)
-    )
+    consulta = select(Usuario).order_by(Usuario.id).offset(skip).limit(limit)
 
     return list(db.scalars(consulta).all())
 

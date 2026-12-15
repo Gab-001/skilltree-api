@@ -1,4 +1,4 @@
-﻿from getpass import getpass
+from getpass import getpass
 
 from pydantic import ValidationError
 from sqlalchemy.exc import IntegrityError
@@ -35,7 +35,6 @@ def main():
     email = str(datos.email).lower()
 
     with SessionLocal() as db:
-
         if obtener_por_email(db, email) is not None:
             print("[ERROR] El email ya esta registrado")
             return 1

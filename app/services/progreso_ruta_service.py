@@ -1,17 +1,16 @@
-﻿from fastapi import HTTPException
-from sqlalchemy import select, func, and_, case
+from fastapi import HTTPException
+from sqlalchemy import and_, case, func, select
 from sqlalchemy.orm import Session
 
 from app.models import (
-    RutaAprendizaje,
     Habilidad,
     ProgresoHabilidad,
+    RutaAprendizaje,
 )
-
 from app.schemas.progreso_ruta import (
     HabilidadProgresoRead,
-    RutaProgresoResumenRead,
     RutaProgresoRead,
+    RutaProgresoResumenRead,
 )
 
 
@@ -82,30 +81,18 @@ def obtener_progreso_ruta(
     habilidades = []
 
     for habilidad, progreso in registros:
-
         habilidades.append(
             HabilidadProgresoRead(
                 habilidad_id=habilidad.id,
                 nombre=habilidad.nombre,
                 descripcion=habilidad.descripcion,
                 tipo=habilidad.tipo,
-                estado=(
-                    progreso.estado
-                    if progreso is not None
-                    else "pendiente"
-                ),
-                fecha=(
-                    progreso.fecha
-                    if progreso is not None
-                    else None
-                ),
+                estado=(progreso.estado if progreso is not None else "pendiente"),
+                fecha=(progreso.fecha if progreso is not None else None),
             )
         )
 
-    adquiridas = sum(
-        h.estado == "adquirida"
-        for h in habilidades
-    )
+    adquiridas = sum(h.estado == "adquirida" for h in habilidades)
 
     resumen = construir_resumen(
         ruta.id,

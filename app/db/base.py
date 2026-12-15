@@ -23,6 +23,7 @@ Alembic permite crear y aplicar cambios en la estructura de la base de datos
 de manera controlada y versionada.
 
 """
+
 from sqlalchemy.orm import DeclarativeBase
 
 

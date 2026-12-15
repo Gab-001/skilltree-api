@@ -1,14 +1,15 @@
-﻿from fastapi import APIRouter
+from fastapi import APIRouter
 
 from app.api.v1.endpoints import (
-    health,
-    rutas,
-    habilidades,
+    aprendizaje,
     auth,
-    usuarios,
     evaluaciones,
-    preguntas,
+    habilidades,
+    health,
     opciones,
+    preguntas,
+    rutas,
+    usuarios,
 )
 
 api_router = APIRouter()
@@ -22,6 +23,5 @@ api_router.include_router(evaluaciones.router)
 api_router.include_router(preguntas.router)
 api_router.include_router(opciones.router)
 
-from app.api.v1.endpoints import aprendizaje
 
 api_router.include_router(aprendizaje.router)

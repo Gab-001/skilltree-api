@@ -1,8 +1,7 @@
-from app.api.dependencies import get_current_user, require_admin
-
 from fastapi import APIRouter, Depends, Path, Query, Response
 from sqlalchemy.orm import Session
 
+from app.api.dependencies import get_current_user, require_admin
 from app.db.session import get_db
 from app.schemas.habilidad import (
     HabilidadCreate,
@@ -18,7 +17,9 @@ router = APIRouter(
 )
 
 
-@router.post("", dependencies=[Depends(require_admin)],
+@router.post(
+    "",
+    dependencies=[Depends(require_admin)],
     response_model=HabilidadRead,
     status_code=201,
 )
@@ -29,7 +30,9 @@ def crear_habilidad(
     return habilidad_service.crear_habilidad(db, datos)
 
 
-@router.get("", dependencies=[Depends(get_current_user)],
+@router.get(
+    "",
+    dependencies=[Depends(get_current_user)],
     response_model=list[HabilidadRead],
 )
 def listar_habilidades(
@@ -48,19 +51,21 @@ def listar_habilidades(
     )
 
 
-@router.get("/{habilidad_id}", dependencies=[Depends(get_current_user)],
+@router.get(
+    "/{habilidad_id}",
+    dependencies=[Depends(get_current_user)],
     response_model=HabilidadRead,
 )
 def obtener_habilidad(
     habilidad_id: int = Path(gt=0),
     db: Session = Depends(get_db),
 ):
-    return habilidad_service.obtener_habilidad(
-        db, habilidad_id
-    )
+    return habilidad_service.obtener_habilidad(db, habilidad_id)
 
 
-@router.put("/{habilidad_id}", dependencies=[Depends(require_admin)],
+@router.put(
+    "/{habilidad_id}",
+    dependencies=[Depends(require_admin)],
     response_model=HabilidadRead,
 )
 def actualizar_habilidad(
@@ -68,20 +73,18 @@ def actualizar_habilidad(
     habilidad_id: int = Path(gt=0),
     db: Session = Depends(get_db),
 ):
-    return habilidad_service.actualizar_habilidad(
-        db, habilidad_id, datos
-    )
+    return habilidad_service.actualizar_habilidad(db, habilidad_id, datos)
 
 
-@router.delete("/{habilidad_id}", dependencies=[Depends(require_admin)],
+@router.delete(
+    "/{habilidad_id}",
+    dependencies=[Depends(require_admin)],
     status_code=204,
 )
 def eliminar_habilidad(
     habilidad_id: int = Path(gt=0),
     db: Session = Depends(get_db),
 ):
-    habilidad_service.eliminar_habilidad(
-        db, habilidad_id
-    )
+    habilidad_service.eliminar_habilidad(db, habilidad_id)
 
     return Response(status_code=204)

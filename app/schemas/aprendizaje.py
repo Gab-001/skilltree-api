@@ -1,24 +1,21 @@
-﻿"""Esquemas de consulta educativa para estudiantes."""
+"""Esquemas de consulta educativa para estudiantes."""
 
 from pydantic import BaseModel, ConfigDict
 
 from app.schemas.evaluacion import EvaluacionRead
-from app.schemas.pregunta import PreguntaRead
 from app.schemas.opcion import OpcionRead
+from app.schemas.pregunta import PreguntaRead
 
 
 class PreguntaEstudianteRead(PreguntaRead):
-
     opciones: list[OpcionRead]
 
 
 class EvaluacionEstudianteRead(EvaluacionRead):
-
     preguntas: list[PreguntaEstudianteRead]
 
 
 class EvaluacionResumenRead(BaseModel):
-
     model_config = ConfigDict(from_attributes=True)
 
     id: int

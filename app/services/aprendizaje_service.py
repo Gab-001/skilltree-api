@@ -1,20 +1,18 @@
-﻿from fastapi import HTTPException
+from fastapi import HTTPException
 from sqlalchemy import select
 from sqlalchemy.orm import Session, selectinload
 
 from app.models import (
     Evaluacion,
     Habilidad,
-    RutaAprendizaje,
     Pregunta,
+    RutaAprendizaje,
 )
-
 from app.schemas.aprendizaje import (
-    EvaluacionResumenRead,
     EvaluacionEstudianteRead,
+    EvaluacionResumenRead,
     PreguntaEstudianteRead,
 )
-
 from app.schemas.opcion import OpcionRead
 
 
@@ -24,14 +22,10 @@ def evaluacion_completa(evaluacion: Evaluacion) -> bool:
         return False
 
     for pregunta in evaluacion.preguntas:
-
         if len(pregunta.opciones) < 2:
             return False
 
-        correctas = sum(
-            opcion.es_correcta
-            for opcion in pregunta.opciones
-        )
+        correctas = sum(opcion.es_correcta for opcion in pregunta.opciones)
 
         if correctas != 1:
             return False
@@ -55,10 +49,7 @@ def consulta_evaluaciones():
             RutaAprendizaje.activa.is_(True),
             Habilidad.tipo == "evaluada",
         )
-        .options(
-            selectinload(Evaluacion.preguntas)
-            .selectinload(Pregunta.opciones)
-        )
+        .options(selectinload(Evaluacion.preguntas).selectinload(Pregunta.opciones))
     )
 
 
@@ -72,33 +63,25 @@ def listar_evaluaciones_disponibles(
     consulta = consulta_evaluaciones()
 
     if ruta_id is not None:
-        consulta = consulta.where(
-            Habilidad.ruta_id == ruta_id
-        )
+        consulta = consulta.where(Habilidad.ruta_id == ruta_id)
 
     consulta = consulta.order_by(Evaluacion.id)
 
     evaluaciones = db.scalars(consulta).all()
 
     disponibles = [
-        evaluacion
-        for evaluacion in evaluaciones
-        if evaluacion_completa(evaluacion)
+        evaluacion for evaluacion in evaluaciones if evaluacion_completa(evaluacion)
     ]
 
     return [
         EvaluacionResumenRead(
             id=evaluacion.id,
             titulo=evaluacion.titulo,
-            nota_minima_aprobacion=(
-                evaluacion.nota_minima_aprobacion
-            ),
+            nota_minima_aprobacion=(evaluacion.nota_minima_aprobacion),
             habilidad_id=evaluacion.habilidad_id,
-            cantidad_preguntas=len(
-                evaluacion.preguntas
-            ),
+            cantidad_preguntas=len(evaluacion.preguntas),
         )
-        for evaluacion in disponibles[skip:skip + limit]
+        for evaluacion in disponibles[skip : skip + limit]
     ]
 
 
@@ -107,9 +90,7 @@ def obtener_evaluacion_disponible(
     evaluacion_id: int,
 ):
 
-    consulta = consulta_evaluaciones().where(
-        Evaluacion.id == evaluacion_id
-    )
+    consulta = consulta_evaluaciones().where(Evaluacion.id == evaluacion_id)
 
     evaluacion = db.scalar(consulta)
 
@@ -144,7 +125,6 @@ def obtener_contenido_evaluacion(
         evaluacion.preguntas,
         key=lambda p: p.orden,
     ):
-
         opciones = [
             OpcionRead.model_validate(opcion)
             for opcion in sorted(
@@ -166,9 +146,7 @@ def obtener_contenido_evaluacion(
     return EvaluacionEstudianteRead(
         id=evaluacion.id,
         titulo=evaluacion.titulo,
-        nota_minima_aprobacion=(
-            evaluacion.nota_minima_aprobacion
-        ),
+        nota_minima_aprobacion=(evaluacion.nota_minima_aprobacion),
         habilidad_id=evaluacion.habilidad_id,
         preguntas=preguntas,
     )

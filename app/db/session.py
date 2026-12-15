@@ -1,4 +1,4 @@
-﻿"""Gestion de conexiones y sesiones de base de datos."""
+"""Gestion de conexiones y sesiones de base de datos."""
 
 from collections.abc import Generator
 
@@ -6,7 +6,6 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import Session, sessionmaker
 
 from app.core.config import get_database_url
-
 
 engine = create_engine(
     get_database_url(),

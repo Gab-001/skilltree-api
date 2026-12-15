@@ -57,9 +57,7 @@ class Pregunta(Base):
         nullable=False,
     )
 
-    evaluacion: Mapped["Evaluacion"] = relationship(
-        back_populates="preguntas"
-    )
+    evaluacion: Mapped["Evaluacion"] = relationship(back_populates="preguntas")
     opciones: Mapped[list["Opcion"]] = relationship(
         back_populates="pregunta",
     )

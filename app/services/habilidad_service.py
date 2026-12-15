@@ -1,13 +1,13 @@
-﻿from fastapi import HTTPException
+from fastapi import HTTPException
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.models import (
-    Habilidad,
-    RutaAprendizaje,
     Evaluacion,
+    Habilidad,
     ProgresoHabilidad,
+    RutaAprendizaje,
 )
 from app.schemas.habilidad import (
     HabilidadCreate,
@@ -55,21 +55,12 @@ def listar_habilidades(
 
     if ruta_id is not None:
         validar_ruta(db, ruta_id)
-        consulta = consulta.where(
-            Habilidad.ruta_id == ruta_id
-        )
+        consulta = consulta.where(Habilidad.ruta_id == ruta_id)
 
     if tipo is not None:
-        consulta = consulta.where(
-            Habilidad.tipo == tipo
-        )
+        consulta = consulta.where(Habilidad.tipo == tipo)
 
-    consulta = (
-        consulta
-        .order_by(Habilidad.id)
-        .offset(skip)
-        .limit(limit)
-    )
+    consulta = consulta.order_by(Habilidad.id).offset(skip).limit(limit)
 
     return list(db.scalars(consulta).all())
 
@@ -80,16 +71,12 @@ def tiene_dependencias(
 ) -> bool:
 
     evaluacion = db.scalar(
-        select(Evaluacion.id)
-        .where(Evaluacion.habilidad_id == habilidad_id)
-        .limit(1)
+        select(Evaluacion.id).where(Evaluacion.habilidad_id == habilidad_id).limit(1)
     )
 
     progreso = db.scalar(
         select(ProgresoHabilidad.id)
-        .where(
-            ProgresoHabilidad.habilidad_id == habilidad_id
-        )
+        .where(ProgresoHabilidad.habilidad_id == habilidad_id)
         .limit(1)
     )
 
@@ -142,13 +129,10 @@ def actualizar_habilidad(
     validar_ruta(db, datos.ruta_id)
 
     cambio_estructural = (
-        habilidad.tipo != datos.tipo
-        or habilidad.ruta_id != datos.ruta_id
+        habilidad.tipo != datos.tipo or habilidad.ruta_id != datos.ruta_id
     )
 
-    if cambio_estructural and tiene_dependencias(
-        db, habilidad_id
-    ):
+    if cambio_estructural and tiene_dependencias(db, habilidad_id):
         raise HTTPException(
             status_code=409,
             detail=(

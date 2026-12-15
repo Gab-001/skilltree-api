@@ -1,4 +1,4 @@
-﻿from fastapi import APIRouter, Depends, Path, Query
+from fastapi import APIRouter, Depends, Path, Query
 from sqlalchemy.orm import Session
 
 from app.api.dependencies import require_admin
@@ -9,7 +9,6 @@ from app.schemas.usuario import (
     UsuarioRead,
 )
 from app.services import usuario_service
-
 
 router = APIRouter(
     prefix="/usuarios",

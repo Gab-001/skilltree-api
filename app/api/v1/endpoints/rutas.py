@@ -1,8 +1,7 @@
-from app.api.dependencies import get_current_user, require_admin
-
 from fastapi import APIRouter, Depends, Path, Query, Response
 from sqlalchemy.orm import Session
 
+from app.api.dependencies import get_current_user, require_admin
 from app.db.session import get_db
 from app.schemas.ruta import RutaCreate, RutaRead, RutaUpdate
 from app.services import ruta_service
@@ -13,7 +12,9 @@ router = APIRouter(
 )
 
 
-@router.post("", dependencies=[Depends(require_admin)],
+@router.post(
+    "",
+    dependencies=[Depends(require_admin)],
     response_model=RutaRead,
     status_code=201,
 )
@@ -24,7 +25,9 @@ def crear_ruta(
     return ruta_service.crear_ruta(db, datos)
 
 
-@router.get("", dependencies=[Depends(get_current_user)],
+@router.get(
+    "",
+    dependencies=[Depends(get_current_user)],
     response_model=list[RutaRead],
 )
 def listar_rutas(
@@ -35,7 +38,9 @@ def listar_rutas(
     return ruta_service.listar_rutas(db, skip, limit)
 
 
-@router.get("/{ruta_id}", dependencies=[Depends(get_current_user)],
+@router.get(
+    "/{ruta_id}",
+    dependencies=[Depends(get_current_user)],
     response_model=RutaRead,
 )
 def obtener_ruta(
@@ -45,7 +50,9 @@ def obtener_ruta(
     return ruta_service.obtener_ruta(db, ruta_id)
 
 
-@router.put("/{ruta_id}", dependencies=[Depends(require_admin)],
+@router.put(
+    "/{ruta_id}",
+    dependencies=[Depends(require_admin)],
     response_model=RutaRead,
 )
 def actualizar_ruta(
@@ -56,7 +63,9 @@ def actualizar_ruta(
     return ruta_service.actualizar_ruta(db, ruta_id, datos)
 
 
-@router.delete("/{ruta_id}", dependencies=[Depends(require_admin)],
+@router.delete(
+    "/{ruta_id}",
+    dependencies=[Depends(require_admin)],
     status_code=204,
 )
 def eliminar_ruta(

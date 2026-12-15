@@ -1,4 +1,4 @@
-﻿"""
+"""
 Modelo Opcion.
 
 Representa una posible respuesta a una pregunta de evaluación.
@@ -62,6 +62,4 @@ class Opcion(Base):
         nullable=False,
     )
 
-    pregunta: Mapped["Pregunta"] = relationship(
-        back_populates="opciones"
-    )
+    pregunta: Mapped["Pregunta"] = relationship(back_populates="opciones")

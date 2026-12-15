@@ -42,17 +42,19 @@ no en el modelo de datos.
 """
 
 from __future__ import annotations
+
 from datetime import datetime, timezone
 from typing import TYPE_CHECKING
 
-from sqlalchemy import Boolean, DateTime, ForeignKey, Integer, String, CheckConstraint
+from sqlalchemy import Boolean, CheckConstraint, DateTime, ForeignKey, Integer
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.base import Base
 
 if TYPE_CHECKING:
-    from app.models.usuario import Usuario
     from app.models.evaluacion import Evaluacion
+    from app.models.usuario import Usuario
+
 
 class Intento(Base):
     __tablename__ = "intentos"
@@ -94,10 +96,6 @@ class Intento(Base):
         nullable=False,
     )
 
-    usuario: Mapped["Usuario"] = relationship(
-        back_populates="intentos"
-    )
+    usuario: Mapped["Usuario"] = relationship(back_populates="intentos")
 
-    evaluacion: Mapped["Evaluacion"] = relationship(
-        back_populates="intentos"
-    )
+    evaluacion: Mapped["Evaluacion"] = relationship(back_populates="intentos")

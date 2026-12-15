@@ -5,12 +5,11 @@ from app.api.dependencies import require_admin
 from app.db.session import get_db
 from app.models import Opcion
 from app.schemas.opcion import (
+    OpcionAdminRead,
     OpcionCreate,
     OpcionUpdate,
-    OpcionAdminRead,
 )
 from app.services import evaluacion_service as service
-
 
 router = APIRouter(
     prefix="/opciones",
@@ -41,11 +40,7 @@ def listar_opciones(
     pregunta_id: int | None = Query(default=None, gt=0),
     db: Session = Depends(get_db),
 ):
-    filtro = (
-        Opcion.pregunta_id == pregunta_id
-        if pregunta_id is not None
-        else None
-    )
+    filtro = Opcion.pregunta_id == pregunta_id if pregunta_id is not None else None
 
     return service.listar(
         db,

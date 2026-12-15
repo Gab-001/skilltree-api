@@ -1,4 +1,4 @@
-﻿"""
+"""
 Configuracion centralizada de SkillTree.
 
 Lee las variables de entorno y el archivo .env local.
@@ -8,7 +8,6 @@ No contiene credenciales reales.
 import os
 
 from dotenv import load_dotenv
-
 
 load_dotenv()
 

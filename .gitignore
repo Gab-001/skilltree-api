@@ -20,3 +20,11 @@ __pycache__/
 # Archivos del sistema
 .DS_Store
 Thumbs.db
+
+# Testing
+.env.test
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.ruff_cache/

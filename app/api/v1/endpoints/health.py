@@ -5,13 +5,14 @@ from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
+from app.core.rate_limit import limiter
 from app.db.session import get_db
-
 
 router = APIRouter(tags=["Sistema"])
 
 
 @router.get("/health")
+@limiter.exempt
 def health_check(db: Session = Depends(get_db)):
     """Comprueba la disponibilidad de la API y PostgreSQL."""
 

@@ -47,20 +47,20 @@ manuales sin una evaluación o que las habilidades evaluadas
 requieran una evaluación para ser adquiridas.
 """
 
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from sqlalchemy import  CheckConstraint, ForeignKey, String, Text
+from sqlalchemy import CheckConstraint, ForeignKey, String, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.base import Base
 from app.models.evaluacion import Evaluacion
 
 if TYPE_CHECKING:
-    from app.models.ruta import RutaAprendizaje
     from app.models.progreso_habilidad import ProgresoHabilidad
+    from app.models.ruta import RutaAprendizaje
+
 
 class Habilidad(Base):
     __tablename__ = "habilidades"
@@ -77,8 +77,8 @@ class Habilidad(Base):
         nullable=False,
     )
     descripcion: Mapped[str | None] = mapped_column(
-            Text,
-            nullable=True,
+        Text,
+        nullable=True,
     )
 
     tipo: Mapped[str] = mapped_column(

@@ -44,16 +44,18 @@ no en el modelo de datos.
 """
 
 from __future__ import annotations
-from typing import TYPE_CHECKING
 
+from typing import TYPE_CHECKING
 
 from sqlalchemy import Boolean, CheckConstraint, String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.base import Base
 from app.models.intento import Intento
+
 if TYPE_CHECKING:
     from app.models.progreso_habilidad import ProgresoHabilidad
+
 
 class Usuario(Base):
     __tablename__ = "usuarios"
@@ -93,6 +95,4 @@ class Usuario(Base):
         back_populates="usuario",
     )
 
-    intentos: Mapped[list["Intento"]] = relationship(
-        back_populates="usuario"
-    )
+    intentos: Mapped[list["Intento"]] = relationship(back_populates="usuario")

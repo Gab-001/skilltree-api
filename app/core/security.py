@@ -1,11 +1,10 @@
-﻿from datetime import datetime, timedelta, timezone
+from datetime import datetime, timedelta, timezone
 
 import jwt
 from jwt.exceptions import InvalidTokenError
 from pwdlib import PasswordHash
 
 from app.core.security_config import get_security_settings
-
 
 password_hasher = PasswordHash.recommended()
 
@@ -31,9 +30,7 @@ def create_access_token(user_id: int) -> str:
 
     now = datetime.now(timezone.utc)
 
-    expiration = now + timedelta(
-        minutes=settings.access_token_expire_minutes
-    )
+    expiration = now + timedelta(minutes=settings.access_token_expire_minutes)
 
     payload = {
         "sub": str(user_id),
@@ -57,9 +54,7 @@ def decode_access_token(token: str) -> int:
         token,
         settings.jwt_secret_key.get_secret_value(),
         algorithms=[settings.jwt_algorithm],
-        options={
-            "require": ["sub", "iat", "exp", "type"]
-        },
+        options={"require": ["sub", "iat", "exp", "type"]},
     )
 
     if payload["type"] != "access":
@@ -72,8 +67,6 @@ def decode_access_token(token: str) -> int:
             raise ValueError
 
     except (ValueError, TypeError):
-        raise InvalidTokenError(
-            "Identificador de usuario invalido"
-        ) from None
+        raise InvalidTokenError("Identificador de usuario invalido") from None
 
     return user_id

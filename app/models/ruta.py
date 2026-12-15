@@ -1,4 +1,4 @@
-""""
+""" "
 Modelo de la ruta de aprendizaje.
 Proposito: Representa una ruta educativa que contiene habilidades y su progreso.
 Relaciones:
@@ -38,7 +38,6 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.base import Base
 
-
 if TYPE_CHECKING:
     from app.models.habilidad import Habilidad
 
@@ -66,9 +65,9 @@ class RutaAprendizaje(Base):
     )
 
     activa: Mapped[bool] = mapped_column(
-    Boolean,
-    nullable=False,
-    default=True,
+        Boolean,
+        nullable=False,
+        default=True,
     )
 
     habilidades: Mapped[list["Habilidad"]] = relationship(

@@ -1,16 +1,32 @@
-﻿from fastapi import APIRouter, Depends, Path, Query
+from fastapi import APIRouter, Depends, Path, Query, Request
 from sqlalchemy.orm import Session
 
 from app.api.dependencies import require_student
+from app.core.rate_limit import INTENTO_LIMIT, PROGRESO_LIMIT, limiter
 from app.db.session import get_db
-
+from app.models import Usuario
 from app.schemas.aprendizaje import (
-    EvaluacionResumenRead,
     EvaluacionEstudianteRead,
+    EvaluacionResumenRead,
 )
-
-from app.services import aprendizaje_service
-
+from app.schemas.intento import (
+    IntentoCreate,
+    IntentoRead,
+)
+from app.schemas.progreso_habilidad import (
+    ProgresoManualCreate,
+    ProgresoRead,
+)
+from app.schemas.progreso_ruta import (
+    RutaProgresoRead,
+    RutaProgresoResumenRead,
+)
+from app.services import (
+    aprendizaje_service,
+    intento_service,
+    progreso_ruta_service,
+    progreso_service,
+)
 
 router = APIRouter(
     prefix="/aprendizaje",
@@ -52,30 +68,15 @@ def obtener_evaluacion(
         evaluacion_id,
     )
 
-from app.models import Usuario
-
-from app.schemas.intento import (
-    IntentoCreate,
-    IntentoRead,
-)
-
-from app.schemas.progreso_habilidad import (
-    ProgresoManualCreate,
-    ProgresoRead,
-)
-
-from app.services import (
-    intento_service,
-    progreso_service,
-)
-
 
 @router.post(
     "/intentos",
     response_model=IntentoRead,
     status_code=201,
 )
+@limiter.limit(INTENTO_LIMIT)
 def realizar_evaluacion(
+    request: Request,
     datos: IntentoCreate,
     usuario: Usuario = Depends(require_student),
     db: Session = Depends(get_db),
@@ -113,7 +114,9 @@ def consultar_mis_intentos(
     "/progreso/manual",
     response_model=ProgresoRead,
 )
+@limiter.limit(PROGRESO_LIMIT)
 def completar_habilidad_manual(
+    request: Request,
     datos: ProgresoManualCreate,
     usuario: Usuario = Depends(require_student),
     db: Session = Depends(get_db),
@@ -143,13 +146,6 @@ def consultar_mi_progreso(
         skip,
         limit,
     )
-
-from app.schemas.progreso_ruta import (
-    RutaProgresoRead,
-    RutaProgresoResumenRead,
-)
-
-from app.services import progreso_ruta_service
 
 
 @router.get(

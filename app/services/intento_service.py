@@ -1,19 +1,16 @@
-﻿from fastapi import HTTPException
+from fastapi import HTTPException
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.models import Intento
 from app.schemas.intento import IntentoCreate
-
-from app.services.evaluacion_service import (
-    bloquear_evaluacion,
-)
-
 from app.services.aprendizaje_service import (
     obtener_evaluacion_disponible,
 )
-
+from app.services.evaluacion_service import (
+    bloquear_evaluacion,
+)
 from app.services.progreso_service import (
     adquirir_habilidad,
 )
@@ -25,14 +22,10 @@ def calcular_calificacion(
 ) -> int:
 
     if total_preguntas <= 0:
-        raise ValueError(
-            "La evaluacion debe tener preguntas"
-        )
+        raise ValueError("La evaluacion debe tener preguntas")
 
     if not 0 <= aciertos <= total_preguntas:
-        raise ValueError(
-            "Cantidad de aciertos invalida"
-        )
+        raise ValueError("Cantidad de aciertos invalida")
 
     return (aciertos * 100) // total_preguntas
 
@@ -42,24 +35,18 @@ def corregir_respuestas(
     respuestas,
 ):
 
-    preguntas = {
-        pregunta.id: pregunta
-        for pregunta in evaluacion.preguntas
-    }
+    preguntas = {pregunta.id: pregunta for pregunta in evaluacion.preguntas}
 
     respuestas_recibidas = {}
 
     for respuesta in respuestas:
-
         if respuesta.pregunta_id in respuestas_recibidas:
             raise HTTPException(
                 status_code=422,
                 detail="Hay preguntas respondidas mas de una vez",
             )
 
-        respuestas_recibidas[
-            respuesta.pregunta_id
-        ] = respuesta.opcion_id
+        respuestas_recibidas[respuesta.pregunta_id] = respuesta.opcion_id
 
     if set(respuestas_recibidas) != set(preguntas):
         raise HTTPException(
@@ -70,13 +57,9 @@ def corregir_respuestas(
     aciertos = 0
 
     for pregunta_id, opcion_id in respuestas_recibidas.items():
-
         pregunta = preguntas[pregunta_id]
 
-        opciones = {
-            opcion.id: opcion
-            for opcion in pregunta.opciones
-        }
+        opciones = {opcion.id: opcion for opcion in pregunta.opciones}
 
         if opcion_id not in opciones:
             raise HTTPException(
@@ -114,10 +97,7 @@ def registrar_intento(
         datos.respuestas,
     )
 
-    aprobado = (
-        calificacion >=
-        evaluacion.nota_minima_aprobacion
-    )
+    aprobado = calificacion >= evaluacion.nota_minima_aprobacion
 
     intento = Intento(
         usuario_id=usuario_id,
@@ -127,13 +107,11 @@ def registrar_intento(
     )
 
     try:
-
         db.add(intento)
 
         db.flush()
 
         if aprobado:
-
             adquirir_habilidad(
                 db,
                 usuario_id,
@@ -143,7 +121,6 @@ def registrar_intento(
         db.commit()
 
     except IntegrityError:
-
         db.rollback()
 
         raise HTTPException(
@@ -164,21 +141,11 @@ def listar_mis_intentos(
     evaluacion_id: int | None = None,
 ):
 
-    consulta = select(Intento).where(
-        Intento.usuario_id == usuario_id
-    )
+    consulta = select(Intento).where(Intento.usuario_id == usuario_id)
 
     if evaluacion_id is not None:
+        consulta = consulta.where(Intento.evaluacion_id == evaluacion_id)
 
-        consulta = consulta.where(
-            Intento.evaluacion_id == evaluacion_id
-        )
-
-    consulta = (
-        consulta
-        .order_by(Intento.id.desc())
-        .offset(skip)
-        .limit(limit)
-    )
+    consulta = consulta.order_by(Intento.id.desc()).offset(skip).limit(limit)
 
     return list(db.scalars(consulta).all())

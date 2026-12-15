@@ -1,4 +1,4 @@
-﻿from fastapi import HTTPException
+from fastapi import HTTPException
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
@@ -6,9 +6,9 @@ from sqlalchemy.orm import Session
 from app.models import (
     Evaluacion,
     Habilidad,
-    Pregunta,
-    Opcion,
     Intento,
+    Opcion,
+    Pregunta,
 )
 
 
@@ -38,12 +38,7 @@ def listar(
     if filtro is not None:
         consulta = consulta.where(filtro)
 
-    consulta = (
-        consulta
-        .order_by(modelo.id)
-        .offset(skip)
-        .limit(limit)
-    )
+    consulta = consulta.order_by(modelo.id).offset(skip).limit(limit)
 
     return list(db.scalars(consulta).all())
 
@@ -83,9 +78,7 @@ def bloquear_evaluacion(
 ):
 
     evaluacion = db.scalar(
-        select(Evaluacion)
-        .where(Evaluacion.id == evaluacion_id)
-        .with_for_update()
+        select(Evaluacion).where(Evaluacion.id == evaluacion_id).with_for_update()
     )
 
     if evaluacion is None:
@@ -108,9 +101,7 @@ def validar_editable(
     )
 
     intento = db.scalar(
-        select(Intento.id)
-        .where(Intento.evaluacion_id == evaluacion_id)
-        .limit(1)
+        select(Intento.id).where(Intento.evaluacion_id == evaluacion_id).limit(1)
     )
 
     if intento is not None:
@@ -135,6 +126,7 @@ def validar_padre(original_id, nuevo_id):
 # EVALUACIONES
 # ==========================================
 
+
 def crear_evaluacion(db: Session, datos):
 
     habilidad = obtener(
@@ -150,9 +142,7 @@ def crear_evaluacion(db: Session, datos):
         )
 
     existente = db.scalar(
-        select(Evaluacion.id).where(
-            Evaluacion.habilidad_id == habilidad.id
-        )
+        select(Evaluacion.id).where(Evaluacion.habilidad_id == habilidad.id)
     )
 
     if existente is not None:
@@ -185,9 +175,7 @@ def actualizar_evaluacion(
     )
 
     evaluacion.titulo = datos.titulo
-    evaluacion.nota_minima_aprobacion = (
-        datos.nota_minima_aprobacion
-    )
+    evaluacion.nota_minima_aprobacion = datos.nota_minima_aprobacion
 
     return guardar(db, evaluacion)
 
@@ -203,9 +191,7 @@ def eliminar_evaluacion(
     )
 
     pregunta = db.scalar(
-        select(Pregunta.id)
-        .where(Pregunta.evaluacion_id == evaluacion_id)
-        .limit(1)
+        select(Pregunta.id).where(Pregunta.evaluacion_id == evaluacion_id).limit(1)
     )
 
     if pregunta is not None:
@@ -220,6 +206,7 @@ def eliminar_evaluacion(
 # ==========================================
 # PREGUNTAS
 # ==========================================
+
 
 def crear_pregunta(db: Session, datos):
 
@@ -274,9 +261,7 @@ def eliminar_pregunta(
     )
 
     opcion = db.scalar(
-        select(Opcion.id)
-        .where(Opcion.pregunta_id == pregunta_id)
-        .limit(1)
+        select(Opcion.id).where(Opcion.pregunta_id == pregunta_id).limit(1)
     )
 
     if opcion is not None:
@@ -291,6 +276,7 @@ def eliminar_pregunta(
 # ==========================================
 # OPCIONES
 # ==========================================
+
 
 def validar_opcion_correcta(
     db: Session,
@@ -308,9 +294,7 @@ def validar_opcion_correcta(
     )
 
     if excluir_id is not None:
-        consulta = consulta.where(
-            Opcion.id != excluir_id
-        )
+        consulta = consulta.where(Opcion.id != excluir_id)
 
     existente = db.scalar(consulta.limit(1))
 

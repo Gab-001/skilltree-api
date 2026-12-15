@@ -1,4 +1,4 @@
-﻿from datetime import datetime
+from datetime import datetime
 
 from pydantic import BaseModel, Field
 
@@ -7,7 +7,6 @@ from app.schemas.progreso_habilidad import EstadoProgreso
 
 
 class HabilidadProgresoRead(BaseModel):
-
     habilidad_id: int
     nombre: str
     descripcion: str | None
@@ -17,7 +16,6 @@ class HabilidadProgresoRead(BaseModel):
 
 
 class RutaProgresoResumenRead(BaseModel):
-
     ruta_id: int
     nombre: str
     total_habilidades: int = Field(ge=0)
@@ -28,5 +26,4 @@ class RutaProgresoResumenRead(BaseModel):
 
 
 class RutaProgresoRead(RutaProgresoResumenRead):
-
     habilidades: list[HabilidadProgresoRead]
