@@ -1,4 +1,4 @@
-﻿# SkillTree API - Matriz de trazabilidad
+# SkillTree API - Matriz de trazabilidad
 
 ## 1. Objetivo
 
@@ -30,7 +30,7 @@ los componentes implementados y sus evidencias de validacion.
 | RNF-05 | Rate limiting | rate_limit.py | test_rate_limit.py |
 | RNF-06 | Pydantic Settings | config.py, security_config.py | Configuracion externa y ejecucion Docker |
 | RNF-07 | Calidad de codigo | pyproject.toml | Ruff sin errores |
-| RNF-08 | Inicio mediante Docker Compose | compose.yaml, scripts/setup.ps1 | Arranque local validado; clon limpio pendiente |
+| RNF-08 | Inicio mediante Docker Compose | compose.yaml, scripts/setup.ps1 | Arranque local y clon limpio validados |
 
 ## 4. Evidencias generales
 
@@ -54,7 +54,7 @@ los componentes implementados y sus evidencias de validacion.
 | Requerimientos no funcionales implementados | Validacion tecnica local realizada |
 | README con instrucciones | Incorporado |
 | Repositorio versionado | Incorporado |
-| Instalacion desde otro entorno | Pendiente de validacion final |
+| Instalacion desde otro entorno | Clon limpio validado en el mismo equipo; otro equipo pendiente |
 | Acceso del evaluador al repositorio | Pendiente de confirmacion |
 
 ## 6. Alcance excluido

@@ -159,3 +159,22 @@ medicion de sentencias y ramas.
 - Pruebas de despliegue distribuido.
 
 Estas pruebas exceden la estrategia implementada para el MVP.
+
+## 13. Validacion desde un clon limpio
+
+Fecha: 17 de diciembre de 2026.
+
+Se clono el repositorio en un directorio independiente,
+utilizando una configuracion nueva y un proyecto Docker separado.
+
+Resultado de las pruebas automatizadas:
+
+- Total: 158.
+- Exitosas: 158.
+- Fallidas: 0.
+
+La validacion demuestra que las pruebas pueden ejecutarse
+desde un clon limpio sin depender del entorno virtual
+ni de la base de datos original.
+
+La comprobacion se realizo en el mismo equipo fisico.

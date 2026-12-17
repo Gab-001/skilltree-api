@@ -8,10 +8,12 @@ from slowapi.middleware import SlowAPIMiddleware
 from app.api.v1.router import api_router
 from app.core.rate_limit import limiter
 
+API_VERSION = "1.0.0"
+
 app = FastAPI(
     title="SkillTree API",
     description="API para gestionar rutas de aprendizaje y habilidades",
-    version="0.1.0",
+    version=API_VERSION,
 )
 
 app.state.limiter = limiter
@@ -30,5 +32,5 @@ app.include_router(api_router, prefix="/api/v1")
 def inicio():
     return {
         "mensaje": "Bienvenido a SkillTree API",
-        "version": "0.1.0",
+        "version": API_VERSION,
     }
