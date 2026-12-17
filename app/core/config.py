@@ -1,25 +1,26 @@
-"""
-Configuracion centralizada de SkillTree.
+"""Configuracion de PostgreSQL mediante Pydantic Settings."""
 
-Lee las variables de entorno y el archivo .env local.
-No contiene credenciales reales.
-"""
+from functools import lru_cache
 
-import os
+from pydantic import Field, SecretStr
+from pydantic_settings import BaseSettings, SettingsConfigDict
 
-from dotenv import load_dotenv
 
-load_dotenv()
+class DatabaseSettings(BaseSettings):
+    model_config = SettingsConfigDict(
+        env_file=".env",
+        env_file_encoding="utf-8",
+        extra="ignore",
+    )
+
+    database_url: SecretStr = Field(min_length=1)
+
+
+@lru_cache
+def get_database_settings() -> DatabaseSettings:
+    return DatabaseSettings()
 
 
 def get_database_url() -> str:
-    """Obtiene la URL de PostgreSQL desde el entorno."""
-    database_url = os.getenv("DATABASE_URL")
-
-    if not database_url:
-        raise RuntimeError(
-            "DATABASE_URL no esta configurada. "
-            "Definila como variable de entorno o en .env."
-        )
-
-    return database_url
+    """Obtiene la URL de PostgreSQL desde la configuracion."""
+    return get_database_settings().database_url.get_secret_value()

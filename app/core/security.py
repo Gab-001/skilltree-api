@@ -3,13 +3,17 @@ from datetime import datetime, timedelta, timezone
 import jwt
 from jwt.exceptions import InvalidTokenError
 from pwdlib import PasswordHash
+from pwdlib.hashers.argon2 import Argon2Hasher
+from pwdlib.hashers.bcrypt import BcryptHasher
 
 from app.core.security_config import get_security_settings
 
-password_hasher = PasswordHash.recommended()
+password_hasher = PasswordHash((BcryptHasher(), Argon2Hasher()))
 
 
 def hash_password(password: str) -> str:
+    if len(password.encode("utf-8")) > 72:
+        raise ValueError("La password supera los 72 bytes")
     return password_hasher.hash(password)
 
 
@@ -17,11 +21,16 @@ def verify_password(
     password: str,
     hashed_password: str,
 ) -> bool:
+    if hashed_password.startswith("$argon2"):
+        return Argon2Hasher().verify(password, hashed_password)
 
-    return password_hasher.verify(
-        password,
-        hashed_password,
-    )
+    if hashed_password.startswith(("$2a$", "$2b$", "$2y$")):
+        if len(password.encode("utf-8")) > 72:
+            return False
+
+        return BcryptHasher().verify(password, hashed_password)
+
+    return False
 
 
 def create_access_token(user_id: int) -> str:

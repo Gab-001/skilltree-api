@@ -141,3 +141,18 @@ def actualizar_usuario(
     db.refresh(usuario)
 
     return usuario
+
+
+def obtener_estudiante_o_error(
+    db: Session,
+    usuario_id: int,
+) -> Usuario:
+    usuario = obtener_usuario_o_error(db, usuario_id)
+
+    if usuario.rol != "estudiante":
+        raise HTTPException(
+            status_code=404,
+            detail="Estudiante no encontrado",
+        )
+
+    return usuario
