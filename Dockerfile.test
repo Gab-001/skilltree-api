@@ -1,0 +1,16 @@
+FROM skilltree-api:local
+
+USER root
+
+COPY requirements.txt requirements-dev.txt ./
+
+RUN python -m pip install --no-cache-dir -r requirements-dev.txt
+
+COPY --chown=skilltree:skilltree tests ./tests
+COPY --chown=skilltree:skilltree pyproject.toml .
+
+RUN chown skilltree:skilltree /app
+
+USER skilltree
+
+CMD ["python", "-m", "pytest", "-v"]

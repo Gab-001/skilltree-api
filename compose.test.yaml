@@ -1,0 +1,37 @@
+name: skilltree-testing
+
+services:
+  db-test:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: skilltree_test
+      POSTGRES_USER: skilltree_test
+      POSTGRES_PASSWORD: skilltree_test_password
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U skilltree_test -d skilltree_test"]
+      interval: 3s
+      timeout: 5s
+      retries: 20
+
+  tests:
+    build:
+      context: .
+      dockerfile: Dockerfile.test
+    environment:
+      DATABASE_URL: postgresql+psycopg://skilltree_test:skilltree_test_password@db-test:5432/skilltree_test
+      JWT_SECRET_KEY: "${JWT_SECRET_KEY:?JWT_SECRET_KEY requerida}"
+      JWT_ALGORITHM: HS256
+      ACCESS_TOKEN_EXPIRE_MINUTES: 30
+    depends_on:
+      db-test:
+        condition: service_healthy
+    command:
+      - /bin/sh
+      - -ec
+      - |
+        printf 'DATABASE_URL=%s\n' "$$DATABASE_URL" > .env.test
+        python -m alembic upgrade head
+        python -m alembic check
+        python -m pytest -v --cov=app --cov-report=term-missing
