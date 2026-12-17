@@ -725,3 +725,12 @@ Proyecto: SkillTree API
 
 Repositorio:
 https://github.com/Gab-001/skilltree-api
+
+## 22. Documentacion tecnica
+
+- [Arquitectura de software](docs/arquitectura.md)
+- [Modelo de datos y DER fisico](docs/modelo-datos.md)
+- [Reglas de negocio](docs/reglas-negocio.md)
+- [Seguridad](docs/seguridad.md)
+- [Testing y calidad](docs/testing.md)
+- [Matriz de trazabilidad](docs/trazabilidad.md)
